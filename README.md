@@ -2,72 +2,44 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Quality-aware LLM routing, with cost in mind.**
+[Explore Ant Digital products](https://antdigital.com/products) · [RouterArena leaderboard](https://routeworks.github.io/leaderboard)
 
-DTRouter is a proprietary LLM routing method developed by **Ant Digital Technologies (蚂蚁数科)**.
-
-Ant Digital offers two products for model services and task delivery: **[DTMaaS](https://maas.antdigital.com/)** gives developers unified API access to multiple models for building AI applications; **[AiWork](https://aiwork.dtagi.cn/home)** brings coding and office work into a workflow with shared context, autonomous planning, execution, and verification.
-
-**DTRouter explores the model-selection problem relevant to both model services and agent workflows:** choosing a suitable model for each request's capability requirements and cost constraints, while balancing answer quality and inference spending. This repository presents that routing work and provides entry points to both products.
-
-**[Explore MaaS](https://maas.antdigital.com/) · [Try AiWork](https://aiwork.dtagi.cn/home) · [MaaS documentation](https://maas.antdigital.com/docs/intro)**
+DTRouter is an enterprise-grade LLM routing framework developed by the **Algorithm Platform Team** at Ant Digital Technologies. Designed to dynamically balance model intelligence, latency, and inference cost, DTRouter recently achieved **#1** on the RouterArena benchmark.
 
 ## 1. Why model routing?
 
-Different models offer different strengths, response times, and prices. Choosing a model for each request gives developers another way to manage the quality and cost of an AI application.
+Requests within the same application vary in complexity. A more capable model can improve the answer to a difficult request, but the same model may add cost and latency with little benefit on a routine one.
 
-DTRouter explores this trade-off through request-level model selection. Its goal is to use model capabilities where they add value while keeping inference spending in view.
+DTRouter selects a model for each request. This gives developers a way to manage quality and cost across an application while users work without having to switch models manually.
 
-## 2. Build with Ant Digital MaaS
+## 2. Routing objectives
 
-Interested in using multiple models in your applications? Explore **DTMaaS**, Ant Digital's enterprise Model-as-a-Service platform.
+- **Answer quality.** Match the model’s capabilities to the demands of the request.
+- **Latency.** Limit the time users spend waiting for responses, especially when a task requires several model calls.
+- **Inference cost.** Direct spending toward requests where a more capable model can improve the answer.
 
-MaaS provides a unified API for accessing supported models, including LingDT, Qwen, and DeepSeek.
+## 3. Accuracy and cost on RouterArena
 
-| Capability | What it means for developers |
-| --- | --- |
-| Unified model access | Use OpenAI-compatible interfaces and switch supported models through request parameters. |
-| Service scheduling and failover | Use the platform's scheduling and node failover mechanisms for model serving. |
-| Inference cost optimization | Benefit from the platform's caching and routing optimizations. |
-| Unified billing | Manage model consumption through a common service platform. |
+To evaluate how well DTRouter balances answer quality and inference cost, we tested it on 8,400 requests across nine domains in RouterArena. The benchmark’s Acc-Cost Arena score combines the accuracy of the final answers with the cost of generating them.
 
-See the [platform introduction](https://maas.antdigital.com/docs/intro) and [platform advantages](https://maas.antdigital.com/docs/intro/advantages) for product details.
+As of December 14, 2026, **DT-Router ranked first** by Acc-Cost Arena.
 
-### 2.1 Try MaaS
+| Rank | Router | Affiliation | Arena score ↑ | Accuracy ↑ | Cost / 1K queries ↓ |
+| ---: | :--- | :--- | ---: | ---: | ---: |
+| **1** | **DT-Router** | **Ant Digital Technologies** | **78.30** | **82.18%** | **$0.67** |
+| 2 | Liner Router v2 | Liner | 77.92 | 81.11% | $0.50 |
+| 3 | Prakani Router 1.1 | Prakani Harness | 77.68 | 81.38% | $0.65 |
+| 23 | vLLM-SR | vLLM SR Team | 74.37 | 77.30% | $0.62 |
+| 26 | R2-Router | UCF | 73.41 | 73.62% | $0.10 |
+| 33 | Azure-Model-Router | Microsoft | 70.37 | 72.93% | $0.75 |
+| 40 | MIRT-BERT | USTC | 66.89 | 66.88% | $0.15 |
+| 47 | GraphRouter | UIUC | 57.22 | 57.00% | $0.34 |
+| 49 | RouteLLM | UC Berkeley | 48.07 | 47.04% | $0.27 |
 
-1. Visit the [MaaS platform](https://maas.antdigital.com/) and obtain an API key.
-2. Follow the [quick access guide](https://maas.antdigital.com/docs/quick-access) and choose an available model from the [supported models](https://maas.antdigital.com/docs/intro/supported-models).
-3. Send your first request through the OpenAI-compatible endpoint.
+The table shows the top three routers and selected industry, open-source, and academic entries, with their original ranks. [View the full leaderboard snapshot](https://github.com/RouteWorks/RouterArena/blob/040fad464002cbc7b55a61242a8c49aed3cc84e6/README.md#current-leaderboard)
 
-The example below shows how to call a specific model through MaaS.
+## 4. Ant Digital Technologies products
 
-```bash
-curl https://maas-api.antdigital.com/v1/chat/completions \
-  -H "Authorization: Bearer ${MAAS_API_KEY}" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "qwen3.6-plus",
-    "messages": [
-      {"role": "user", "content": "Explain the role of model routing in AI applications."}
-    ]
-  }'
-```
+Teams bringing LLMs into business workflows also need tools to build, deploy, and manage agents. Ant Digital Technologies offers an enterprise agent platform alongside products for application development, cloud infrastructure, and data protection.
 
-For model access and product integration, start with the [MaaS documentation](https://maas.antdigital.com/docs/intro).
-
-## 3. AiWork: coding and office work together
-
-**Agent Team is Ready.**
-
-[AiWork](https://aiwork.dtagi.cn/home) brings coding and office work into one workflow. Both modes share context, with autonomous planning, execution, and verification to move tasks toward deliverables you can inspect.
-
-| Mode | What AiWork helps you do |
-| --- | --- |
-| Coding | Develop maintainable code with attention to architecture and engineering quality. Check progress against the goal, diagnose issues, repair and revalidate, with reviews covering the plan, code, and overall result. |
-| Office work | Read, convert, and summarize documents; research and analyze online data; operate your computer and web pages; connect tools through connectors and MCP; use expert skills; and schedule unattended tasks. |
-
-**Stay involved throughout delivery.** Users can approve, reject, or take over work while it runs. Outputs are traceable, and delivery is checked against verification evidence.
-
-Use **MaaS** for model API access, and explore **AiWork** for coding and office tasks with shared context. See the [AiWork homepage](https://aiwork.dtagi.cn/home) for the product overview.
-
-**[Explore AiWork →](https://aiwork.dtagi.cn/home) · [Download AiWork](https://aiwork.dtagi.cn/download)**
+[Explore Ant Digital products](https://antdigital.com/products)
