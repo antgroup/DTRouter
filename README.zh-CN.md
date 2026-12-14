@@ -4,7 +4,7 @@
 
 [蚂蚁数科产品官网](https://antdigital.com/products) · [RouterArena 榜单](https://routeworks.github.io/leaderboard)
 
-DTRouter 是由蚂蚁数科算法平台团队研发的企业级大模型路由框架，旨在动态平衡模型能力、响应时延和推理成本。DTRouter 近期在 RouterArena 基准评测中获得**第一名**。
+DTRouter 是由蚂蚁数科研发的企业级大模型路由框架，旨在动态平衡模型能力、响应时延和推理成本。DTRouter 近期在 RouterArena 基准评测中获得**第一名**。
 
 ## 1. 为什么需要模型路由？
 
