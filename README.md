@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md)
 
 [Explore Ant Digital products](https://antdigital.com/products) · [RouterArena leaderboard](https://routeworks.github.io/leaderboard)
 
-DTRouter is an enterprise-grade LLM routing framework developed by the **Algorithm Platform Team** at Ant Digital Technologies. Designed to dynamically balance model intelligence, latency, and inference cost, DTRouter recently achieved **#1** on the RouterArena benchmark.
+DTRouter is an enterprise-grade LLM routing framework developed by **Ant Digital Technologies**. Designed to dynamically balance model intelligence, latency, and inference cost, DTRouter recently achieved **#1** on the RouterArena benchmark.
 
 ## 1. Why model routing?
 
