@@ -33,6 +33,7 @@ As of December 14, 2026, **DT-Router ranked first** by Acc-Cost Arena.
 | 26 | R2-Router | UCF | 73.41 | 73.62% | $0.10 |
 | 33 | Azure-Model-Router | Microsoft | 70.37 | 72.93% | $0.75 |
 | 40 | MIRT-BERT | USTC | 66.89 | 66.88% | $0.15 |
+| 46 | NotDiamond | NotDiamond | 57.29 | 60.83% | $4.10 |
 | 47 | GraphRouter | UIUC | 57.22 | 57.00% | $0.34 |
 | 49 | RouteLLM | UC Berkeley | 48.07 | 47.04% | $0.27 |
 
