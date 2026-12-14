@@ -2,73 +2,44 @@
 
 [English](README.md) | 简体中文
 
-**兼顾回答质量与推理成本的大模型路由。**
+[蚂蚁数科产品官网](https://antdigital.com/products) · [RouterArena 榜单](https://routeworks.github.io/leaderboard)
 
-DTRouter 是 **蚂蚁数科（Ant Digital Technologies）** 研发的闭源大模型路由方法。
-
-蚂蚁数科围绕模型服务和任务交付提供两款产品：**[DTMaaS](https://maas.antdigital.com/)** 通过统一 API 接入多种大模型，为开发者构建 AI 应用提供模型服务；**[AiWork](https://aiwork.dtagi.cn/home)** 将编码与办公结合在共享上下文的工作流中，通过自主规划、执行和校验推进任务交付。
-
-**DTRouter 则探索模型服务与智能体工作流共同面对的模型选择问题**：如何根据不同请求的能力需求和成本约束，选择合适的模型，平衡回答质量与推理开销。本仓库介绍这项路由工作，并提供两款产品的使用入口。
-
-**[访问 MaaS](https://maas.antdigital.com/) · [体验 AiWork](https://aiwork.dtagi.cn/home) · [MaaS 产品文档](https://maas.antdigital.com/docs/intro)**
+DTRouter 是由蚂蚁数科算法平台团队研发的企业级大模型路由框架，旨在动态平衡模型能力、响应时延和推理成本。DTRouter 近期在 RouterArena 基准评测中获得**第一名**。
 
 ## 1. 为什么需要模型路由？
 
-不同模型在能力、响应时间和价格上各有特点。按请求选择模型，为开发者管理 AI 应用的回答质量和使用成本提供了另一种方式。
+同一应用收到的请求有难有易。推理能力更强的模型往往能更好地处理复杂请求，但在处理常规请求时，增加的推理成本和等待时间未必能换来更好的回答。
 
-DTRouter 通过请求级模型选择探索这种权衡，希望让模型能力用在能带来价值的地方，同时关注推理开销。
+DTRouter 为每条请求选择合适的模型。开发者可以在同一应用中兼顾回答质量和使用成本，用户也无需手动切换模型。
 
+## 2. 路由目标
 
-## 2. 使用蚂蚁数科 MaaS 构建应用
+- **回答质量**　根据请求的复杂度和任务要求，选择具备相应能力的模型。
+- **响应时延**　减少用户等待，控制多步任务中各次模型调用的累计耗时。
+- **推理成本**　在更强的模型有望改善回答质量时，为相应请求分配更多推理预算。
 
-如果你希望在应用中使用多种模型，可以了解 **DTMaaS**，即蚂蚁数科面向企业的模型即服务（Model-as-a-Service）平台。
+## 3. RouterArena 榜单成绩
 
-MaaS 提供统一 API，支持访问 LingDT、Qwen、DeepSeek 等模型。
+为检验 DTRouter 能否在控制推理成本的同时保持回答质量，我们参加了 RouterArena 评测。评测覆盖 9 个领域的 8,400 条请求，Acc-Cost Arena 综合评分同时衡量回答准确率和推理成本。
 
-| 能力 | 对开发者的价值 |
-| --- | --- |
-| 统一模型接入 | 使用兼容 OpenAI 的接口，通过请求参数切换平台支持的模型。 |
-| 服务调度与故障切换 | 使用平台的调度及节点故障切换机制调用模型服务。 |
-| 推理成本优化 | 结合平台的缓存和路由优化能力，提高模型使用效率。 |
-| 统一计费 | 在统一服务平台中管理模型消耗与费用。 |
+截至 2026 年 12 月 14 日，**DT-Router 在 Acc-Cost Arena 综合榜上排名第一**。
 
-产品详情请参阅[平台介绍](https://maas.antdigital.com/docs/intro)和[平台优势](https://maas.antdigital.com/docs/intro/advantages)。
+| 排名 | 路由方案 | 团队或机构 | 综合分 ↑ | 准确率 ↑ | 每千次请求成本 ↓ |
+| ---: | :--- | :--- | ---: | ---: | ---: |
+| **1** | **DT-Router** | **蚂蚁数科** | **78.30** | **82.18%** | **$0.67** |
+| 2 | Liner Router v2 | Liner | 77.92 | 81.11% | $0.50 |
+| 3 | Prakani Router 1.1 | Prakani Harness | 77.68 | 81.38% | $0.65 |
+| 23 | vLLM-SR | vLLM SR Team | 74.37 | 77.30% | $0.62 |
+| 26 | R2-Router | 中佛罗里达大学 | 73.41 | 73.62% | $0.10 |
+| 33 | Azure-Model-Router | 微软 | 70.37 | 72.93% | $0.75 |
+| 40 | MIRT-BERT | 中国科学技术大学 | 66.89 | 66.88% | $0.15 |
+| 47 | GraphRouter | 伊利诺伊大学厄巴纳-香槟分校 | 57.22 | 57.00% | $0.34 |
+| 49 | RouteLLM | 加州大学伯克利分校 | 48.07 | 47.04% | $0.27 |
 
-### 2.1 快速体验 MaaS
+表中列出前三名及部分企业、开源社区和高校的方案，名次沿用官方榜单。 [查看完整榜单快照](https://github.com/RouteWorks/RouterArena/blob/040fad464002cbc7b55a61242a8c49aed3cc84e6/README.md#current-leaderboard)
 
-1. 访问 [MaaS 平台](https://maas.antdigital.com/)，获取 API Key。
-2. 按照[快速接入指南](https://maas.antdigital.com/docs/quick-access)，从[支持的模型](https://maas.antdigital.com/docs/intro/supported-models)中选择可用模型。
-3. 通过兼容 OpenAI 的端点发起第一个请求。
+## 4. 蚂蚁数科产品与服务
 
-以下示例演示如何调用 MaaS 上的指定模型。
+企业将大模型接入业务流程时，除了为请求选择合适的模型，还需要开发、部署和管理智能体。蚂蚁数科提供企业级智能体平台，以及应用开发、云基础设施和数据保护等配套产品。
 
-```bash
-curl https://maas-api.antdigital.com/v1/chat/completions \
-  -H "Authorization: Bearer ${MAAS_API_KEY}" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "qwen3.6-plus",
-    "messages": [
-      {"role": "user", "content": "请解释模型路由在 AI 应用中的作用。"}
-    ]
-  }'
-```
-
-模型接入和产品集成请从 [MaaS 文档](https://maas.antdigital.com/docs/intro)开始。
-
-## 3. AiWork：编码与办公协同交付
-
-**Agent Team is Ready.**
-
-[AiWork](https://aiwork.dtagi.cn/home) 将编码与办公结合在同一工作流中。两种模式共享上下文，自主完成规划、执行和校验，让任务逐步收敛到可检查的交付成果。
-
-| 模式 | AiWork 可以帮助你完成的工作 |
-| --- | --- |
-| 编码 | 关注代码的可维护性、架构判断和工程质量；对照目标检查进展，定位问题、修复重验，并从规划、代码和整体三个层面审查质量。 |
-| 办公 | 覆盖文档读写、转换与汇总，联网研究与分析，电脑与网页操作，连接器及 MCP 服务，专家技能，以及定时自动任务六类能力。 |
-
-**在交付过程中保持人机协同。** 执行过程中支持通过、驳回和接管；交付产物可追溯，并在交付前检查验证证据。
-
-开发者接入模型 API，可以从 **MaaS** 开始；希望 AI 在共享上下文的工作流中协助编码与办公，可以从 **AiWork** 开始。产品介绍见 [AiWork 官网](https://aiwork.dtagi.cn/home)。
-
-**[体验 AiWork →](https://aiwork.dtagi.cn/home) · [下载 AiWork](https://aiwork.dtagi.cn/download)**
+[浏览蚂蚁数科产品](https://antdigital.com/products)
