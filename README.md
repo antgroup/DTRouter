@@ -40,6 +40,6 @@ The table shows the top three routers and selected industry, open-source, and ac
 
 ## 4. Ant Digital Technologies products
 
-Teams bringing LLMs into business workflows also need tools to build, deploy, and manage agents. Ant Digital Technologies offers an enterprise agent platform alongside products for application development, cloud infrastructure, and data protection.
+Teams bringing LLMs into business workflows also need tools to build, deploy, and manage agents. Ant Digital Technologies offers an integrated AI workspace for office productivity and coding, an enterprise agent platform, and supporting products for application development, cloud infrastructure, and data protection.
 
 [Explore Ant Digital products](https://antdigital.com/products)
