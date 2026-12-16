@@ -29,10 +29,13 @@ As of December 14, 2026, **DT-Router ranked first** by Acc-Cost Arena.
 | **1** | **DT-Router** | **Ant Digital Technologies** | **78.30** | **82.18%** | **$0.67** |
 | 2 | Liner Router v2 | Liner | 77.92 | 81.11% | $0.50 |
 | 3 | Prakani Router 1.1 | Prakani Harness | 77.68 | 81.38% | $0.65 |
+| 4 | OpenGateway og/auto | Sionic AI | 77.63 | 81.86% | $0.83 |
+| 5 | AutoModelRouter | KT | 77.54 | 81.59% | $0.77 |
 | 23 | vLLM-SR | vLLM SR Team | 74.37 | 77.30% | $0.62 |
 | 26 | R2-Router | UCF | 73.41 | 73.62% | $0.10 |
 | 33 | Azure-Model-Router | Microsoft | 70.37 | 72.93% | $0.75 |
 | 40 | MIRT-BERT | USTC | 66.89 | 66.88% | $0.15 |
+| 43 | CARROT | UMich | 63.87 | 67.21% | $2.06 |
 | 46 | NotDiamond | NotDiamond | 57.29 | 60.83% | $4.10 |
 | 47 | GraphRouter | UIUC | 57.22 | 57.00% | $0.34 |
 | 49 | RouteLLM | UC Berkeley | 48.07 | 47.04% | $0.27 |
