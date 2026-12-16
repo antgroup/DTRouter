@@ -25,7 +25,7 @@ To evaluate how well DTRouter balances answer quality and inference cost, we tes
 As of December 14, 2026, **DT-Router ranked first** by Acc-Cost Arena.
 
 | Rank | Router | Affiliation | Arena score ↑ | Accuracy ↑ | Cost / 1K queries ↓ |
-| ---: | :--- | :--- | ---: | ---: | ---: |
+| :---: | :---: | :---: | :---: | :---: | :---: |
 | **1** | **DT-Router** | **Ant Digital Technologies** | **78.30** | **82.18%** | **$0.67** |
 | 2 | Liner Router v2 | Liner | 77.92 | 81.11% | $0.50 |
 | 3 | Prakani Router 1.1 | Prakani Harness | 77.68 | 81.38% | $0.65 |
