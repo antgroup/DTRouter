@@ -1,0 +1,24 @@
+README.md
+  s_d507f27e61104f::t_1f0a3b0395653d 28
+README.zh-CN.md
+  s_d507f27e61104f::t_1f0a3b0395653d 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "e80e2be0aa104ce3364187bc2b030bc0f7de0dce",
+  "prompts": {},
+  "sessions": {
+    "s_d507f27e61104f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27d6b-97d4-71a3-bc02-e6ca481e0323",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "xuanfeng <xuanfeng@U-Y7W59XNJ-0103.local>"
+    }
+  },
+  "trace_turns": {
+    "t_1f0a3b0395653d": 4
+  }
+}
